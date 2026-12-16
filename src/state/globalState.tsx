@@ -85,14 +85,18 @@ export const MockAdsData = signal([
 
 ///////////////////////////////// UTILS ///////////////////////////////////////////////////////
 const loadFromLocalS = (key: string, defaultValue: any) => {
-  const storedValue = localStorage.getItem(key);
-  return storedValue ? JSON.parse(storedValue) : defaultValue;
+  try {
+    const storedValue = localStorage.getItem(key);
+    return storedValue ? JSON.parse(storedValue) : defaultValue;
+  } catch {
+    return defaultValue;
+  }
 };
 
 // add another key? => add (|"yourKey")
 export const saveInLocalS = (
   key: "postFormSignal" | "userFormSettings" | "algorithmSignal" | string,
-  value: any
+  value: any,
 ) => {
   localStorage.setItem(key, JSON.stringify(value));
 };
@@ -102,21 +106,30 @@ export const saveInSessionS = (key: "algorithmSignal" | string, value: any) => {
 };
 
 const loadFromSessionS = (key: string, defaultValue: any) => {
-  const storedValue = sessionStorage.getItem(key);
-  return storedValue ? JSON.parse(storedValue) : defaultValue;
+  try {
+    const storedValue = sessionStorage.getItem(key);
+    return storedValue ? JSON.parse(storedValue) : defaultValue;
+  } catch {
+    return defaultValue;
+  }
 };
 
 ///////////////////// POST FORM ///////////////////////////////////////
-export const postFormSignal = signal(
-  loadFromLocalS("postFormSignal", {
-    title: "",
-    ingress: "",
-    mainPicture: null as File | null,
-    pictures: [] as File[],
-    text: "",
-    tags: [] as string[],
-  })
-);
+const initialPostForm = loadFromLocalS("postFormSignal", {
+  title: "",
+  ingress: "",
+  mainPicture: "",
+  text: "",
+  tags: [] as string[],
+  country: "USA",
+  state: "",
+  city: "",
+});
+// Old builds saved tags/pictures as strings; repair stored drafts.
+if (!Array.isArray(initialPostForm.tags)) initialPostForm.tags = [];
+delete initialPostForm.pictures;
+
+export const postFormSignal = signal(initialPostForm);
 
 postFormSignal.subscribe(() => {
   saveInLocalS("postFormSignal", postFormSignal.value);
@@ -133,7 +146,7 @@ export const userFormSettings = signal(
     city: "",
     gender: "",
     interests: [] as string[],
-  })
+  }),
 );
 
 userFormSettings.subscribe(() => {
@@ -144,5 +157,5 @@ userFormSettings.subscribe(() => {
 export const algorithmSignal = signal(loadFromSessionS("algorithmSignal", {}));
 
 algorithmSignal.subscribe(() =>
-  saveInSessionS("algorithmSignal", algorithmSignal.value)
+  saveInSessionS("algorithmSignal", algorithmSignal.value),
 );
