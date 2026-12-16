@@ -18,7 +18,7 @@ News app ("The Citizen Times"): Preact + Vite frontend, Supabase backend. No mon
 - **Routing** is preact-iso inside `src/pages/LandingPage.tsx`: `/humor-news` (default), `/post-news`, `/user-settings`, `/user-algorithm`.
 - **State:** `@preact/signals` in `src/state/globalState.tsx`, auto-persisted to localStorage/sessionStorage (`postFormSignal`, `userFormSettings`, `algorithmSignal`). News and ads data there is **mock** — real backend is planned (root `notes`).
 - **Data writes** go through react-query `useMutation` + Supabase client directly in pages (`PostNewsPage`, `UserSettings`, `AlgorithmPage`).
-- **Typed Supabase client:** `src/supa-base-client.ts` is `createClient<Database>` with types from `src/supa-types.ts` — generated, never hand-edit; query/column typos fail `npm run build`. Schema lives in cloud project `ighbepjymvvjtjqhyzjq` (tables `Posts`, `user_settings`); `supabase/` is CLI-initialized, migrations pending first `db pull`.
+- **Typed Supabase client:** `src/supa-base-client.ts` is `createClient<Database>` with types from `src/supa-types.ts` — generated, never hand-edit; query/column typos fail `npm run build`. Schema lives in cloud project `ighbepjymvvjtjqhyzjq` (tables `Posts`, `user_settings`); `supabase/` is CLI-initialized with the initial schema in `supabase/migrations/` — change the cloud schema via SQL, then `db pull --remote --yes` and `gen:types` to sync.
 - `public/_redirects` (`/* /index.html 200`) is the Netlify SPA fallback — deployment target.
 
 ## Docs
