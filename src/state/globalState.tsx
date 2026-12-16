@@ -119,15 +119,17 @@ const initialPostForm = loadFromLocalS("postFormSignal", {
   title: "",
   ingress: "",
   mainPicture: "",
-  text: "",
+  content: [] as any[],
   tags: [] as string[],
   country: "USA",
   state: "",
   city: "",
 });
-// Old builds saved tags/pictures as strings; repair stored drafts.
+// Old builds saved tags/pictures as strings and text as plain text; repair.
 if (!Array.isArray(initialPostForm.tags)) initialPostForm.tags = [];
+if (!Array.isArray(initialPostForm.content)) initialPostForm.content = [];
 delete initialPostForm.pictures;
+delete initialPostForm.text;
 
 export const postFormSignal = signal(initialPostForm);
 

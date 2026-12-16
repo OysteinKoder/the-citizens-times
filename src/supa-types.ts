@@ -42,12 +42,12 @@ export type Database = {
       Posts: {
         Row: {
           city: string;
+          content: NonNullable<Json>;
           country: string | null;
           created_at: string;
           id: number;
           image: string | null;
           ingress: string | null;
-          main_text: string | null;
           state: string;
           tags: string[];
           title: string | null;
@@ -56,12 +56,12 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           city?: string;
+          content?: NonNullable<Json>;
           country?: string | null;
           created_at?: string;
           id?: number;
           image?: string | null;
           ingress?: string | null;
-          main_text?: string | null;
           state?: string;
           tags?: string[];
           title?: string | null;
@@ -69,12 +69,12 @@ export type Database = {
         };
         Update: {
           city?: string;
+          content?: NonNullable<Json>;
           country?: string | null;
           created_at?: string;
           id?: number;
           image?: string | null;
           ingress?: string | null;
-          main_text?: string | null;
           state?: string;
           tags?: string[];
           title?: string | null;
