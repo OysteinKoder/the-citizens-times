@@ -1,6 +1,23 @@
 # Read Me
 
 Citizen Times
+
+## Setup
+
+Copy `.env.example` to `.env` and fill in your Supabase URL and publishable key, then `npm install && npm run dev`.
+
+## Commands
+
+- `npm run dev` — dev server (also on the LAN)
+- `npm run build` — typecheck + production build
+- `npm test` — tests
+- `npm run format` — format code with Prettier
+- `npm run gen:types` — refresh Supabase TypeScript types after schema changes
+
+## Routes
+
+`/humor-news` (default), `/post-news`, `/user-settings`, `/user-algorithm`
+
 Uses following libraries
 
 framework/library: Preact
