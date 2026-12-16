@@ -1,7 +1,7 @@
 const NavBar = () => {
   return (
     <div class="flex items-center text-sm">
-      <nav class="flex justify-around navbar">
+      <nav class="navbar flex justify-around">
         <a class="link link-hover pt-0">World</a>
         <a class="link link-hover">National</a>
         <a class="link link-hover">Regional</a>

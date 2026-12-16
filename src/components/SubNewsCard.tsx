@@ -12,23 +12,23 @@ const SubNewsCard = () => {
         return (
           <div
             key={index}
-            class="flex flex-row-reverse  bg-base-100 shadow-xl mt-4 md:mt-10"
+            class="bg-base-100 mt-4 flex flex-row-reverse shadow-xl md:mt-10"
           >
-            <figure class="flex justify-center align-center md:h-60 w-1/3">
+            <figure class="align-center flex w-1/3 justify-center md:h-60">
               <img
                 src={data.img}
                 alt={data.title}
-                class="object-cover w-full"
+                class="w-full object-cover"
               />
             </figure>
-            <div class=" w-2/3">
-              <h2 class="sm:font-semibold md:font-extrabold p-4">
+            <div class="w-2/3">
+              <h2 class="p-4 sm:font-semibold md:font-extrabold">
                 {data.title}
               </h2>
               {isAd && (
-                <span class="font-extralight text-sm">Sponsored Ad</span>
+                <span class="text-sm font-extralight">Sponsored Ad</span>
               )}
-              <span class="sm hidden md:block md:font-light mt-2 mb-2">
+              <span class="sm mt-2 mb-2 hidden md:block md:font-light">
                 {data.ingress}
               </span>
             </div>

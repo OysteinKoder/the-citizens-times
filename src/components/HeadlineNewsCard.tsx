@@ -7,14 +7,14 @@ const HeadlineNewsCard = () => {
       {MockMainNewsData.value.slice(0, 2).map((news) => (
         <div
           key={news.ingress}
-          class="bg-base-100 shadow-xl mt-4 md:mt-10 md:pt-2"
+          class="bg-base-100 mt-4 shadow-xl md:mt-10 md:pt-2"
         >
-          <figure class="flex justify-center align-center md:h-60 p-0">
+          <figure class="align-center flex justify-center p-0 md:h-60">
             <img src={news.img} alt={news.alt} class="w-full object-contain" />
           </figure>
           <div class="p-1">
-            <h2 class="sm:font-semibold md:font-extrabold p-4">{news.title}</h2>
-            <span class="sm hidden md:block md:font-light p-4">
+            <h2 class="p-4 sm:font-semibold md:font-extrabold">{news.title}</h2>
+            <span class="sm hidden p-4 md:block md:font-light">
               {news.ingress}
             </span>
           </div>
