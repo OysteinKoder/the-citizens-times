@@ -20,6 +20,7 @@ describe("PostNewsPage", () => {
     renderPage();
     expect(screen.getByLabelText(/title/i)).toBeTruthy();
     expect(screen.getByRole("button", { name: /submit/i })).toBeTruthy();
+    expect(screen.queryByLabelText(/tags/i)).toBeNull();
   });
 
   it("updates the title in global state and shows the counter past 44 chars", () => {

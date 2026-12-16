@@ -8,19 +8,19 @@ const loadCSC = () => {
   return cscPromise;
 };
 
-type CSCProps = {
-  signal: Signal<Record<string, string>>;
-  countryKey?: string;
-  stateKey?: string;
-  cityKey?: string;
+type SelectsProps = {
+  country: string;
+  state: string;
+  city: string;
+  onChange: (updates: Record<string, string>) => void;
 };
 
-export default function CountryStateCityFields({
-  signal: form,
-  countryKey = "country",
-  stateKey = "state",
-  cityKey = "city",
-}: CSCProps) {
+export function CountryStateCitySelects({
+  country: countryName,
+  state: stateName,
+  city: cityName,
+  onChange,
+}: SelectsProps) {
   const [csc, setCSC] = useState<any>(null);
   const [countries, setCountries] = useState<any[]>([]);
 
@@ -33,10 +33,6 @@ export default function CountryStateCityFields({
     }, 1000); // tiny delay so it doesn't block render
     return () => clearTimeout(timer);
   }, []);
-
-  const countryName = form.value[countryKey] || "";
-  const stateName = form.value[stateKey] || "";
-  const cityName = form.value[cityKey] || "";
 
   const country = countries.find((c) => c.name === countryName);
   const countryCode = country?.isoCode;
@@ -51,11 +47,6 @@ export default function CountryStateCityFields({
     countryCode && stateCode
       ? (csc?.City.getCitiesOfState(countryCode, stateCode) ?? [])
       : [];
-
-  const set = (updates: Record<string, string>) => {
-    // The signal subscriber in globalState persists to localStorage.
-    form.value = { ...form.value, ...updates };
-  };
 
   if (!csc) {
     return (
@@ -81,10 +72,10 @@ export default function CountryStateCityFields({
           class="select select-bordered w-full"
           value={countryName}
           onChange={(e) =>
-            set({
-              [countryKey]: e.currentTarget.value,
-              [stateKey]: "",
-              [cityKey]: "",
+            onChange({
+              country: e.currentTarget.value,
+              state: "",
+              city: "",
             })
           }
         >
@@ -107,7 +98,7 @@ export default function CountryStateCityFields({
             class="select select-bordered w-full"
             value={stateName}
             onChange={(e) =>
-              set({ [stateKey]: e.currentTarget.value, [cityKey]: "" })
+              onChange({ state: e.currentTarget.value, city: "" })
             }
           >
             <option value="">Select a state</option>
@@ -129,7 +120,7 @@ export default function CountryStateCityFields({
           <select
             class="select select-bordered w-full"
             value={cityName}
-            onChange={(e) => set({ [cityKey]: e.currentTarget.value })}
+            onChange={(e) => onChange({ city: e.currentTarget.value })}
           >
             <option value="">Select a city</option>
             {cities.map((c: any) => (
@@ -141,5 +132,31 @@ export default function CountryStateCityFields({
         </div>
       )}
     </div>
+  );
+}
+
+type CSCProps = {
+  signal: Signal<Record<string, string>>;
+  countryKey?: string;
+  stateKey?: string;
+  cityKey?: string;
+};
+
+export default function CountryStateCityFields({
+  signal: form,
+  countryKey = "country",
+  stateKey = "state",
+  cityKey = "city",
+}: CSCProps) {
+  return (
+    <CountryStateCitySelects
+      country={form.value[countryKey] || ""}
+      state={form.value[stateKey] || ""}
+      city={form.value[cityKey] || ""}
+      onChange={(updates) => {
+        // The signal subscriber in globalState persists to localStorage.
+        form.value = { ...form.value, ...updates };
+      }}
+    />
   );
 }

@@ -8,6 +8,10 @@
       "supabase": {
         "type": "remote",
         "url": "https://mcp.supabase.com/mcp?project_ref=ighbepjymvvjtjqhyzjq"
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "@playwright/mcp@latest", "--headless"]
       }
     }
   }

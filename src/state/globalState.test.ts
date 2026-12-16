@@ -25,14 +25,14 @@ describe("saveInLocalS", () => {
 });
 
 describe("postFormSignal repair", () => {
-  it("repairs old-format drafts: string tags/content become empty arrays, legacy keys dropped", async () => {
+  it("keeps only title and content from old-format drafts", async () => {
     stubStorage({
       postFormSignal: JSON.stringify({
         title: "Old draft",
         ingress: "ingress",
         mainPicture: "",
         tags: "news,funny",
-        content: "plain text",
+        content: [{ type: "paragraph" }],
         country: "USA",
         state: "",
         city: "",
@@ -41,17 +41,14 @@ describe("postFormSignal repair", () => {
       }),
     });
     const { postFormSignal } = await import("./globalState");
-    expect(postFormSignal.value.tags).toEqual([]);
-    expect(postFormSignal.value.content).toEqual([]);
-    expect(postFormSignal.value).not.toHaveProperty("pictures");
-    expect(postFormSignal.value).not.toHaveProperty("text");
+    expect(postFormSignal.value.content).toEqual([{ type: "paragraph" }]);
     expect(postFormSignal.value.title).toBe("Old draft");
+    expect(Object.keys(postFormSignal.value)).toEqual(["title", "content"]);
   });
 
-  it("falls back to defaults on malformed JSON", async () => {
+  it("falls back to defaults on malformed JSON or non-array content", async () => {
     stubStorage({ postFormSignal: "{not json" });
     const { postFormSignal } = await import("./globalState");
-    expect(postFormSignal.value.title).toBe("");
-    expect(postFormSignal.value.tags).toEqual([]);
+    expect(postFormSignal.value).toEqual({ title: "", content: [] });
   });
 });

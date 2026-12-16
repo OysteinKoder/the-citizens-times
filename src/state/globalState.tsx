@@ -115,21 +115,13 @@ const loadFromSessionS = (key: string, defaultValue: any) => {
 };
 
 ///////////////////// POST FORM ///////////////////////////////////////
-const initialPostForm = loadFromLocalS("postFormSignal", {
-  title: "",
-  ingress: "",
-  mainPicture: "",
-  content: [] as any[],
-  tags: [] as string[],
-  country: "USA",
-  state: "",
-  city: "",
-});
-// Old builds saved tags/pictures as strings and text as plain text; repair.
-if (!Array.isArray(initialPostForm.tags)) initialPostForm.tags = [];
-if (!Array.isArray(initialPostForm.content)) initialPostForm.content = [];
-delete initialPostForm.pictures;
-delete initialPostForm.text;
+// Whitelisted rebuild drops every legacy key (ingress, tags, location,
+// pictures, plain text) from drafts saved by old builds.
+const storedPostForm = loadFromLocalS("postFormSignal", {});
+const initialPostForm = {
+  title: typeof storedPostForm.title === "string" ? storedPostForm.title : "",
+  content: Array.isArray(storedPostForm.content) ? storedPostForm.content : [],
+};
 
 export const postFormSignal = signal(initialPostForm);
 

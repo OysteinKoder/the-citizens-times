@@ -2,6 +2,10 @@
 
 News app ("The Citizen Times"): Preact + Vite frontend, Supabase backend. No monorepo, no workspaces.
 
+## Behavior
+
+- If changes are made that effects how the ui should look always check it out visually with a screenshot. If it does not look like it should iterate until it does.
+
 ## Commands
 
 - `npm run dev` — Vite dev server with `--host` (exposed on the LAN).
