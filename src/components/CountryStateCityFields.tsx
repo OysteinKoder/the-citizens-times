@@ -1,6 +1,5 @@
 import { Signal } from "@preact/signals";
 import { useEffect, useState } from "preact/hooks";
-import { saveInLocalS } from "../state/globalState";
 
 // We load the library only when needed
 let cscPromise: Promise<any> | null = null;
@@ -11,7 +10,6 @@ const loadCSC = () => {
 
 type CSCProps = {
   signal: Signal<Record<string, string>>;
-  saveKey: string;
   countryKey?: string;
   stateKey?: string;
   cityKey?: string;
@@ -19,7 +17,6 @@ type CSCProps = {
 
 export default function CountryStateCityFields({
   signal: form,
-  saveKey,
   countryKey = "country",
   stateKey = "state",
   cityKey = "city",
@@ -27,16 +24,13 @@ export default function CountryStateCityFields({
   const [csc, setCSC] = useState<any>(null);
   const [countries, setCountries] = useState<any[]>([]);
 
-  // Load on hover/focus
-  const preload = () =>
-    loadCSC().then((mod) => {
-      setCSC(mod);
-      setCountries(mod.Country.getAllCountries());
-    });
-
-  // Auto-load if someone opens devtools and inspects → instant feedback
   useEffect(() => {
-    const timer = setTimeout(preload, 1000); // tiny delay so it doesn't block render
+    const timer = setTimeout(() => {
+      loadCSC().then((mod) => {
+        setCSC(mod);
+        setCountries(mod.Country.getAllCountries());
+      });
+    }, 1000); // tiny delay so it doesn't block render
     return () => clearTimeout(timer);
   }, []);
 
@@ -48,29 +42,24 @@ export default function CountryStateCityFields({
   const countryCode = country?.isoCode;
 
   const states = countryCode
-    ? csc?.State.getStatesOfCountry(countryCode) ?? []
+    ? (csc?.State.getStatesOfCountry(countryCode) ?? [])
     : [];
   const state = states.find((s: any) => s.name === stateName);
   const stateCode = state?.isoCode;
 
   const cities =
     countryCode && stateCode
-      ? csc?.City.getCitiesOfState(countryCode, stateCode) ?? []
+      ? (csc?.City.getCitiesOfState(countryCode, stateCode) ?? [])
       : [];
 
   const set = (updates: Record<string, string>) => {
+    // The signal subscriber in globalState persists to localStorage.
     form.value = { ...form.value, ...updates };
-    saveInLocalS(saveKey, form.value);
   };
 
   if (!csc) {
     return (
-      <div
-        onMouseEnter={preload}
-        onFocus={preload}
-        tabIndex={0}
-        class="space-y-4 outline-none"
-      >
+      <div class="space-y-4 outline-none">
         <label class="label">
           <span class="label-text">Country</span>
         </label>
@@ -82,7 +71,7 @@ export default function CountryStateCityFields({
   }
 
   return (
-    <div class="space-y-4" onMouseEnter={preload} onFocus={preload}>
+    <div class="space-y-4">
       {/* Country */}
       <div>
         <label class="label">
@@ -144,7 +133,7 @@ export default function CountryStateCityFields({
           >
             <option value="">Select a city</option>
             {cities.map((c: any) => (
-              <option key={c.name} value={c.name}>
+              <option key={c.isoCode} value={c.name}>
                 {c.name}
               </option>
             ))}

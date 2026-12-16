@@ -1,12 +1,10 @@
 import FirstNameField from "./userSettings/FirstNameField";
 import LastNameField from "./userSettings/LastNameField";
 import BirthDateField from "./userSettings/BirthDateField";
-import InterestsField from "./userSettings/InterestField";
 import CountryStateCityFields from "../components/CountryStateCityFields";
 import { userFormSettings } from "../state/globalState";
 import { supabase } from "../supa-base-client";
 import { useState } from "preact/hooks";
-import { signal } from "@preact/signals";
 import { useMutation } from "@tanstack/react-query";
 
 interface UserSettings {
@@ -59,6 +57,7 @@ const UserSettings = () => {
   });
 
   const handleSubmit = (e: Event) => {
+    e.preventDefault();
     const settings: UserSettings = {
       first_name: userFormSettings.value.first_name || "",
       last_name: userFormSettings.value.last_name || "",
@@ -75,18 +74,15 @@ const UserSettings = () => {
     <>
       <h1 class="sr-only">Settings</h1>
       <form
-        class="form-control w-full max-w-lg mx-auto p-4"
+        class="form-control mx-auto w-full max-w-lg p-4"
         onSubmit={handleSubmit}
       >
         <FirstNameField />
         <LastNameField />
         <BirthDateField />
-        <CountryStateCityFields
-          signal={userFormSettings}
-          saveKey="userFormSettings"
-        />
+        <CountryStateCityFields signal={userFormSettings} />
         {errorMsg && <div class="alert alert-error mb-4">{errorMsg}</div>}
-        <button type="submit" class="btn btn-primary w-full mt-8">
+        <button type="submit" class="btn btn-primary mt-8 w-full">
           Submit
         </button>
       </form>

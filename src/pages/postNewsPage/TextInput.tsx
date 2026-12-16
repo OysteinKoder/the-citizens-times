@@ -1,5 +1,5 @@
 import { computed } from "@preact/signals";
-import { postFormSignal, saveInLocalS } from "../../state/globalState";
+import { postFormSignal } from "../../state/globalState";
 
 const MAX_TEXT = 50_000;
 const SHOW_COUNTER_AT = 44_990;
@@ -26,17 +26,16 @@ export default function TextInput() {
               ...postFormSignal.value,
               text: value,
             };
-            saveInLocalS("formSignal", postFormSignal.value);
           }
         }}
-        class="textarea textarea-bordered w-full lg:h-52 text-left mb-2 resize-y"
+        class="textarea textarea-bordered mb-2 w-full resize-y text-left lg:h-52"
         maxLength={MAX_TEXT}
         placeholder="Skriv artikkelen din her..."
       />
 
       {/* Only show when user is close */}
       {showCounter.value && (
-        <div class="text-sm flex justify-end animate-in slide-in-from-bottom duration-200">
+        <div class="animate-in slide-in-from-bottom flex justify-end text-sm duration-200">
           <span
             class={
               charLength.value > MAX_TEXT * 0.9

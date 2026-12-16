@@ -1,4 +1,4 @@
-import { postFormSignal, saveInLocalS } from "../../state/globalState";
+import { postFormSignal } from "../../state/globalState";
 
 const ImageUrlInput = () => {
   return (
@@ -13,18 +13,15 @@ const ImageUrlInput = () => {
           postFormSignal.value.mainPicture = (
             e.target as HTMLInputElement
           ).value;
-          saveInLocalS("formSignal", postFormSignal.value);
         }}
         value={postFormSignal.value.mainPicture}
         class="file-input w-full text-center"
         placeholder="Paste image url"
-        pattern="^(https:\/\/images\.unsplash\.com\/.+|https:\/\/www\.pexels\.com\/photo\/.+|https:\/\/cdn\.pixabay\.com\/.+)$"
-        title="Only image URLs from Unsplash, Pexels, or Pixabay are allowed. Remember to right click and open image in new tab to get the accepted source"
         required
       />
-      <div class="text-center text-xs text-gray-400 mt-2 mb-4">
+      <div class="mt-2 mb-4 text-center text-xs text-gray-400">
         <span>Only image URLs from </span>
-        <div class="flex justify-center gap-2 mt-1 mb-1 text-xs">
+        <div class="mt-1 mb-1 flex justify-center gap-2 text-xs">
           <a
             href="https://unsplash.com/"
             target="_blank"

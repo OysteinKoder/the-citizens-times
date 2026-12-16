@@ -1,16 +1,11 @@
 import { computed } from "@preact/signals";
-import { postFormSignal, saveInLocalS } from "../../state/globalState";
+import { postFormSignal } from "../../state/globalState";
 
 const MAX_TAGS = 8;
 const SHOW_COUNTER_AT = MAX_TAGS - 2; // 6
 
 export default function TagsInput() {
-  // Ensure tags is always an array
-  if (!Array.isArray(postFormSignal.value.tags)) {
-    postFormSignal.value.tags = [];
-  }
-
-  const tags = computed(() => postFormSignal.value.tags || []);
+  const tags = computed(() => postFormSignal.value.tags);
   const tagCount = computed(() => tags.value.length);
   const showCounter = computed(() => tagCount.value >= SHOW_COUNTER_AT);
   const isNearLimit = computed(() => tagCount.value >= MAX_TAGS - 1);
@@ -32,21 +27,14 @@ export default function TagsInput() {
       ...postFormSignal.value,
       tags: [...tags.value, value],
     };
-    saveInLocalS("formSignal", postFormSignal.value);
     input.value = "";
   };
 
   const removeTag = (index: number) => {
-    interface PostFormData {
-      tags: string[];
-    }
-
-    // The selection code with types:
     postFormSignal.value = {
       ...postFormSignal.value,
-      tags: tags.value.filter((i: number): boolean => i !== index),
-    } as PostFormData;
-    saveInLocalS("formSignal", postFormSignal.value);
+      tags: tags.value.filter((_: string, i: number) => i !== index),
+    };
   };
 
   return (
@@ -59,11 +47,11 @@ export default function TagsInput() {
         type="text"
         id="tags"
         onKeyDown={handleKeyDown}
-        class="input input-bordered w-full text-center mb-2"
+        class="input input-bordered mb-2 w-full text-center"
         disabled={isAtLimit.value}
       />
 
-      <div class="flex flex-wrap justify-center gap-2 mt-2 mb-1">
+      <div class="mt-2 mb-1 flex flex-wrap justify-center gap-2">
         {tags.value.map((tag: string, index: number) => (
           <span
             key={index}
@@ -73,7 +61,7 @@ export default function TagsInput() {
             <button
               type="button"
               onClick={() => removeTag(index)}
-              class="ml-1 text-xs font-bold hover:text-error"
+              class="hover:text-error ml-1 text-xs font-bold"
               aria-label="Remove tag"
             >
               &times;
@@ -83,7 +71,7 @@ export default function TagsInput() {
       </div>
 
       {showCounter.value && (
-        <div class="text-sm flex justify-end animate-in slide-in-from-bottom duration-200">
+        <div class="animate-in slide-in-from-bottom flex justify-end text-sm duration-200">
           <span
             class={
               isNearLimit.value ? "text-warning font-medium" : "text-success"
